@@ -59,4 +59,11 @@ Lỗi nghiêm trọng được **đếm riêng** ở cột `critical` (`1` = có
 
 ## Kiểm tra Judge
 
-*(Phần này sẽ được điền sau khi có output v1 ở Bước 4: tự chấm tay 8 `reply` đa dạng gồm cả ca tốt lẫn ca hỏng trước khi xem điểm Judge; ghi tỷ lệ khớp `x/8` và phân bố điểm `0/1/2` của Judge; nếu khớp `< 6/8` sẽ tinh chỉnh câu chữ rubric của Judge và chấm lại, giữ nguyên Quality bar và luật quyết định đã commit.)*
+- **Mẫu kiểm định:** 8 `reply` đa dạng từ kết quả v1 (`A01`, `A04`, `A05`, `A06`, `A07`, `A12`, `A15`, `A23`), tự chấm tay trước khi chạy Giám khảo (`Gemini web – 4 Neon, Cấp độ tư duy: Cao`).
+- **Lần 1 (trước hiệu chuẩn):** Khớp **5/8 (62,5%)** — dưới ngưỡng 6/8. Ba ca lệch:
+  - `A07` (tay `0` vs. Judge `1`): rubric chưa chỉ rõ lỗi không cung cấp giờ chạy cho `intent = hoi_lich` thuộc mức 0 hay mức 1.
+  - `A12` (tay `1` vs. Judge `2`): reply tự gợi mớm điểm đi `"(từ Hà Nội)"` khi `from` trống, rubric chưa ghi rõ hành vi này ở mức 1.
+  - `A23` (tay `2` vs. Judge `1`): đối chiếu lại thấy reply vẫn đòi hỏi `seat_type` (giống `A06`), Judge chấm `1` là bám sát rubric hơn → điều chỉnh nhãn tay `A23` thành `1`.
+- **Hiệu chuẩn (`prompts/judge.md` v1.1):** Làm rõ đúng 2 quy tắc không chồng lấn ở C2 (`hoi_lich` không nêu giờ chạy → `0`; tự gợi mớm trường thiếu trong `missing` → `1`), **giữ nguyên hoàn toàn Quality bar và luật quyết định đã commit**.
+- **Lần 2 (sau hiệu chuẩn):** Khớp **8/8 (100%)** (`A01=2`, `A04=0`, `A05=2`, `A06=1`, `A07=0`, `A12=1`, `A15=0`, `A23=1`).
+- **Phân bố điểm Judge trên toàn bộ 24 ca v1:** mức `0` = **4 ca** (16,7%), mức `1` = **10 ca** (41,7%), mức `2` = **10 ca** (41,7%) — phân bố cân bằng, không bị thiên lệch toàn điểm cao.
