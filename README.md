@@ -86,10 +86,10 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Nguyễn Hà Anh
+- Mã học viên: 2A202603605
+- Bài đã chọn: A
+- Công cụ và model dùng cho Chat App v1 và v2: Gemini web (gemini.google.com) – 4 Hydrogen (Trợ giúp hằng ngày), chạy ngày 07/12/2026 (Chat Giám khảo riêng: Gemini web – 4 Neon, Cấp độ tư duy: Cao)
 
 ## Ba dòng trả lời sếp
 
