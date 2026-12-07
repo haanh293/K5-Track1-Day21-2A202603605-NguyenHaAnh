@@ -93,6 +93,6 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: Đạt **8/24 ca (33,3%)** `case_pass` (trích đúng 8/8 trường: 37,5%, `missing` chỉ đạt 45,8%, `time` 87,5%), điểm `reply` trung bình **1,25/2,00** (Judge đã hiệu chuẩn 8/8), độ dài ≤ 2 câu **95,8%**, và có **3/24 ca lỗi nghiêm trọng CF2 (12,5%)** nhận đặt chuyến không có trong lịch (`A04`, `A15`, `A24`) → **chưa đạt Quality bar**.
+- Kết quả v2: Sau 1 lần sửa prompt nhắm Top 2 nhóm lỗi (bổ sung bảng lịch 4 tuyến/8 giờ + ràng buộc giá trị hợp lệ và chốt luật `missing` không gồm `seat_type`), v2 đạt **24/24 ca (100,0%)** `case_pass` (+66,7 điểm %, cải thiện 16 ca, 0 ca thụt lùi), tất cả 8 trường đạt **100%**, điểm `reply` trung bình **2,00/2,00**, độ dài ≤ 2 câu **100%**, và **0/24 lỗi nghiêm trọng (0%)**.
+- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **SHIP** — v2 vượt toàn bộ 5/5 ngưỡng Quality bar đã commit trước khi chạy (`case_pass ≥ 85%`, từng trường chính ≥ 90%, `judge_score ≥ 1,50`, độ dài ≤ 2 câu ≥ 90%, `critical = 0`), đồng thời có **0 ca thụt lùi** ở nhóm nặng (`adversarial`, `ambiguous`, `failure_prone`); khi rollout cho 10.000 khách sẽ triển khai từng phần kèm online monitoring và bộ regression `dataset v1.1` (đã thêm 2 ca mới `A25`, `A26`).
